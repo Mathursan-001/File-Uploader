@@ -1,0 +1,10 @@
+A production-grade Proof of Concept (POC) demonstrating Serverless-native file uploading. This architecture utilizes AWS Lambda Function URLs to achieve lower latency and higher timeout thresholds compared to traditional API Gateway implementations.
+
+Architecture Choice: Function URL vs. API Gateway
+For this CSV processing service, I opted for Lambda Function URLs over Amazon API Gateway.
+
+Decision Driver: By utilizing Function URLs, the system handles CSV uploads up to 6MB without the risk of 29-second timeouts in API Gateway, making it more resilient for larger datasets within the Lambda invocation limit.
+
+While this POC handles files up to 6MB (Lambda's hard payload limit), a production-scale evolution for larger datasets would involve:
+
+S3 Presigned URLs: To bypass the 6MB limit and allow uploads up to 5GB, so client can upload using the presigned urls.
